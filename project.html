@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Static Method & Inheritance Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+        }
+
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Class Inheritance Example</h2>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        // Parent class with static method
+        class Vehicle {
+            constructor(brand, model) {
+                this.brand = brand;
+                this.model = model;
+            }
+
+            getDetails() {
+                return `Brand: ${this.brand}, Model: ${this.model}`;
+            }
+
+            static category() {
+                return "Vehicle - General Category";
+            }
+        }
+
+        // Child class inheriting Vehicle
+        class Car extends Vehicle {
+            constructor(brand, model, type) {
+                super(brand, model);
+                this.type = type;
+            }
+
+            getCarDetails() {
+                return `${this.getDetails()}, Type: ${this.type}`;
+            }
+        }
+
+        // Using static method from parent
+        let categoryInfo = Vehicle.category();
+
+        // Creating an instance of the child class
+        let myCar = new Car("Tesla", "Model S", "Electric Sedan");
+
+        // Displaying data
+        document.getElementById("output").innerHTML = `
+            <strong>Category:</strong> ${categoryInfo} <br>
+            <strong>Car Details:</strong> ${myCar.getCarDetails()}
+        `;
+    </script>
+
+</body>
+
+</html>
